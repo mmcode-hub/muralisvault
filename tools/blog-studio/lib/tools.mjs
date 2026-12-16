@@ -110,9 +110,25 @@ async function install({ label, baseUrl, asset, checksums, binary, target, log }
   rmSync(archive, { force: true });
 }
 
+/**
+ * Earlier Studio versions kept each tool as a single file at `.runtime/<name>`, where the
+ * current layout needs a folder (`.runtime/<name>/<binary>`). Moves such a leftover file
+ * into the folder so it can be reused, instead of failing with EEXIST on mkdir.
+ */
+export function adoptLegacyBinary(target) {
+  const folder = path.dirname(target);
+  if (!existsSync(folder) || statSync(folder).isDirectory()) return;
+  const aside = `${folder}.legacy`;
+  rmSync(aside, { force: true });
+  renameSync(folder, aside);
+  mkdirSync(folder, { recursive: true });
+  renameSync(aside, target);
+}
+
 /** Path of a Hugo Extended binary of the required version, downloading one if needed. */
 export async function ensureHugo(log = console.log) {
   if (process.env.BLOG_STUDIO_HUGO) return process.env.BLOG_STUDIO_HUGO;
+  adoptLegacyBinary(hugoInstallPath);
   const wanted = `v${HUGO_VERSION}`;
   if (existsSync(hugoInstallPath) && (await versionOf(hugoInstallPath)).includes(wanted)) return hugoInstallPath;
   const system = await versionOf('hugo');
@@ -135,6 +151,7 @@ export async function ensureHugo(log = console.log) {
 /** Path of a GitHub CLI binary, downloading one if none is installed. */
 export async function ensureGh(log = console.log) {
   if (process.env.BLOG_STUDIO_GH) return process.env.BLOG_STUDIO_GH;
+  adoptLegacyBinary(ghInstallPath);
   if (existsSync(ghInstallPath) && (await versionOf(ghInstallPath)).includes(GH_VERSION)) return ghInstallPath;
   if (await versionOf('gh')) return 'gh';
   const asset = ghAsset();
