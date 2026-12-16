@@ -6,9 +6,10 @@
     "blog-studio": "./cli.mjs"
   },
   "scripts": {
+    "start": "node cli.mjs",
     "build": "node ./node_modules/vite/bin/vite.js build",
-    "start": "npm run build && node server.mjs",
-    "test": "node --test test/**/*.test.mjs"
+    "test": "node --test \"test/*.test.mjs\"",
+    "smoke": "node test/smoke.mjs"
   },
   "dependencies": {
     "@blocknote/core": "^0.56.0",
@@ -16,6 +17,10 @@
     "@blocknote/react": "^0.56.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "vite": "^7.1.7"
+    "vite": "^7.3.8",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=20.19 <21 || >=22.12"
   }
 }
