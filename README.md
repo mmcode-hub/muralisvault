@@ -9,7 +9,7 @@ Production address: https://muralisvault.in/
 Install Hugo Extended 0.167.0 and Python 3.11 or newer, then:
 
 ```sh
-git clone --recurse-submodules git@github.com:mmcode-hub/muralisvault.git
+git clone --recurse-submodules https://github.com/mmcode-hub/muralisvault.git
 cd muralisvault
 hugo server
 ```
@@ -32,13 +32,13 @@ The About biography can be added as Markdown in `content/about/_index.md`. Set `
 
 ## Blog Studio (local editor)
 
-Run the local writing studio from the repository root:
+Blog Studio lets the site be written and published from a browser window on Windows or Linux, with one-click publishing through GitHub. On Windows, install it with [Install Blog Studio.cmd](tools/blog-studio/windows/Install%20Blog%20Studio.cmd). From a clone, run it from the repository root:
 
 ```sh
 npm run blog-studio
 ```
 
-Open **http://127.0.0.1:4174** and work in the browser. The first run installs the Studio dependencies and its own Hugo Extended 0.167.0. See the [Blog Studio guide](tools/blog-studio/README.md) for requirements and the save, preview, and publishing steps.
+It opens **http://127.0.0.1:4174**. The first run installs the editor and downloads its own Hugo Extended 0.167.0 and GitHub CLI. See the [Blog Studio guide](tools/blog-studio/README.md) for writing, publishing and how it works.
 
 ## Check and publish
 

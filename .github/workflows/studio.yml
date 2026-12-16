@@ -1,0 +1,52 @@
+name: Blog Studio
+on:
+  pull_request:
+    paths:
+      - 'tools/blog-studio/**'
+      - 'scripts/check_site.py'
+      - '.gitattributes'
+      - '.github/workflows/studio.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/blog-studio/**'
+      - 'scripts/check_site.py'
+      - '.gitattributes'
+      - '.github/workflows/studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Studio on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: tools/blog-studio
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/blog-studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Unit and publishing tests
+        run: npm test
+      - name: Build the editor
+        run: npm run build
+      - name: Smoke test (downloads Hugo and the GitHub CLI, saves, previews and checks a Tamil entry)
+        run: npm run smoke
