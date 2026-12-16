@@ -70,8 +70,6 @@ The first time only, connect GitHub:
 
 <img src="images/09-connect-github.webp" width="520" alt="Connect GitHub">
 
-<img src="images/10-connected.webp" width="520" alt="Connected to GitHub">
-
 Publishing takes 2 to 3 minutes. You can keep writing meanwhile.
 
 <img src="images/11-publishing.webp" width="400" alt="Publishing"> <img src="images/12-published.webp" width="400" alt="Published">
@@ -84,11 +82,7 @@ Open the **Pages** tab.
 
 ![The About page](images/13-pages.webp)
 
-The home page has three lines under your name.
-
-![The home page](images/14-home-page.webp)
-
-Publish them the same way.
+The home page has three lines under your name. Publish pages the same way.
 
 ## 9. Delete
 
@@ -101,8 +95,6 @@ There you can **Restore entry**, or **Remove from website** if it was published.
 ## 10. Close
 
 Select **Close Studio**, or close the black window.
-
-<img src="images/16-close.webp" width="520" alt="Close Blog Studio">
 
 ## Labels
 
@@ -119,5 +111,4 @@ Select **Close Studio**, or close the black window.
 |---|---|
 | Blog Studio is not running | Double-click **Blog Studio** on the desktop again. |
 | Not published, with a red step | Select **Try again**. Your work is safe. |
-| Not allowed to publish | Ask the site maintainer to give your GitHub account access. |
 | Anything else | Select **Show details** and send the text to the site maintainer. |
