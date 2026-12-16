@@ -1,5 +1,9 @@
 ---
 title: "Temple stories"
-description: "Stories and observations from temple visits."
+description: "Thirukodikaval Temple"
 weight: 1
 ---
+
+Legend
+
+The temple was constructed by Queen Sembian Madadevi in the year B.C 979
