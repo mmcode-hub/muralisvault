@@ -10,10 +10,14 @@ export function credentialArgs(ghPath) {
   return ['-c', 'credential.helper=', '-c', `credential.helper=!${program} auth git-credential`];
 }
 
-/** One-time code and address from `gh auth login --web` output. */
+/**
+ * One-time code and address from `gh auth login --web` output. Older gh prints
+ * "First copy your one-time code: ABCD-1234"; newer gh (seen in 2.104) prints
+ * "One-time code (ABCD-1234) copied to clipboard".
+ */
 export function parseDeviceLogin(output) {
   return {
-    code: /one-time code:\s*([A-Z0-9]{4}-[A-Z0-9]{4})/.exec(output)?.[1] || '',
+    code: /one-time code[:\s(]*([A-Z0-9]{4}-[A-Z0-9]{4})/i.exec(output)?.[1] || '',
     url: /(https:\/\/github\.com\/login\/device)\b/.exec(output)?.[1] || '',
   };
 }
