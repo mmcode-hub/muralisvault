@@ -2,6 +2,8 @@
 
 Write, preview and publish Murali’s Vault from a browser window, without using Git or the command line. It runs on this computer (Windows 10/11 or Linux) and publishes to muralisvault.in through GitHub.
 
+Guides: [Install on Windows 11](docs/install-windows.md) · [How to use Blog Studio](docs/guide.md) (with screenshots)
+
 ## For the writer
 
 ### Install it once (Windows)
